@@ -74,7 +74,7 @@ input,select{font:16px Montserrat,system-ui,sans-serif;color:var(--ink);backgrou
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
 .seg button{font:600 14px Montserrat,sans-serif;color:var(--mut);background:none;border:0;border-radius:999px;min-height:42px;padding:0 18px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff}
-.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.fleet{scrollbar-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
 @media(max-width:1060px){.fleet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fleet{grid-template-columns:minmax(0,1fr)}}
 .car{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
@@ -153,6 +153,49 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 .fcols a{display:block;text-decoration:none;padding:3px 0}.fcols a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:13px}
 .center{text-align:center}.center .lead{margin-inline:auto}
+
+.fcols a.logo{display:flex}
+.photo .badge b{white-space:nowrap}
+.menu,.mnav,.fnav{display:none}
+@media(max-width:860px){
+  .menu{display:grid;gap:5px;width:46px;height:46px;place-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:50%;cursor:pointer;flex:none}
+  .menu span{display:block;width:18px;height:2px;background:#fff;border-radius:2px}
+  header .btn{margin-left:auto;min-height:46px;padding:0 18px}
+  header.open{background:rgba(10,10,11,.97)}
+  .mnav:not([hidden]){display:grid;max-width:1240px;margin:10px auto 0;border-top:1px solid var(--line)}
+  .mnav a{text-decoration:none;font-size:18px;font-weight:600;padding:14px 4px;border-bottom:1px solid var(--line)}
+}
+@media(max-width:700px){
+  .hero{display:block;min-height:0;background:var(--bg)}
+  .hero>img{inset:0 0 auto 0;height:58vh;min-height:340px;object-position:50% 62%}
+  .hero::after{inset:0 0 auto 0;height:58vh;min-height:340px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 28%,rgba(10,10,11,.25) 60%,var(--bg) 100%)}
+  .hero .wrap{padding-top:max(calc(58vh - 130px),210px);padding-bottom:28px}
+  .hero h1{font-size:46px}
+  .hero .lead{font-size:16px}
+  .cta .btn{flex:1 1 auto}
+  .bookbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;border-radius:20px}
+  .res{flex-direction:column;align-items:stretch;padding:14px;gap:12px}
+  .res b{font-size:28px}
+  .res .btn{width:100%}
+  .fleet{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);padding-bottom:6px}
+  .fleet::-webkit-scrollbar{display:none}
+  .car{flex:0 0 84%;scroll-snap-align:start}
+  .car:hover{transform:none}
+  .fnav{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--mut);font-size:13px}
+  .fnav span{margin-right:auto}
+  .fnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+  .head{align-items:start}
+  .seg{width:100%}.seg button{flex:1}
+  .photo{aspect-ratio:5/4}
+  .photo .badge{left:12px;right:12px;bottom:12px;padding:12px 14px}
+  .photo .badge b{font-size:24px}
+  .app .photo{aspect-ratio:4/3}
+  .step{grid-template-columns:44px minmax(0,1fr);padding:16px;gap:14px}
+  .step i{width:44px;height:44px}
+  .fid .big{font-size:44px}
+  .final .cta .btn{width:100%}
+  h2{font-size:32px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -164,7 +207,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
     <a class="logo" href="#top"><span>K</span>KARAT</a>
     <nav><a href="#flotte">Flotte</a><a href="#prix">Prix</a><a href="#appli">Appli</a><a href="#agence">Agence</a><a href="#faq">FAQ</a></nav>
     <a class="btn" href="#reserver">Réserver</a>
+    <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
+  <div class="mnav" id="mnav" hidden><a href="#flotte">Flotte</a><a href="#prix">Prix</a><a href="#appli">Appli</a><a href="#agence">Agence</a><a href="#faq">FAQ</a></div>
 </header>
 
 <section class="hero gut" id="top">
@@ -201,6 +246,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
       <div class="seg" role="group" aria-label="Période"><button type="button" id="bS" aria-pressed="true">En semaine</button><button type="button" id="bW" aria-pressed="false">Le week-end</button></div>
     </div>
     <div class="fleet" id="fleet"></div>
+    <div class="fnav"><span>Faites glisser pour voir la flotte</span><button type="button" id="fPrev" aria-label="Voiture précédente">‹</button><button type="button" id="fNext" aria-label="Voiture suivante">›</button></div>
     <p class="fine">Photos non contractuelles. Prix par jour, TTC, tout compris.</p>
   </div>
 </section>
@@ -214,7 +260,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
       <div class="bars" id="bars"></div>
       <p class="fine">Une journée en semaine, conducteur de 23 ans. Grand loueur : environ 40 € de location plus environ 40 € de surcharge jeune, d'après les tarifs relevés en ligne.</p>
     </div>
-    <div class="photo"><img src="img/drive.jpg" alt="Conducteur au volant de nuit en ville" loading="lazy">
+    <div class="photo"><img src="img/drive.jpg" alt="Conducteur au volant de nuit en ville">
       <div class="badge"><span>Citadine hybride, en semaine</span><b>54,90 €</b></div></div>
   </div>
   <div class="wrap inc" id="inc"></div>
@@ -222,7 +268,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 
 <section class="band gut" id="appli">
   <div class="wrap app">
-    <div class="photo"><img src="img/phone.jpg" alt="Smartphone" loading="lazy"></div>
+    <div class="photo"><img src="img/phone.jpg" alt="Smartphone"></div>
     <div>
       <p class="kick">L'appli KARAT</p>
       <h2>Tout se passe sur votre téléphone</h2>
@@ -296,17 +342,17 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-
 <script>
 {
 const cats=[
-  {k:"eco",cat:"Éco",mod:"Dacia Sandero",sp:"5 places · Crit'Air 1 · 12 voitures",s:44.90,w:54.90,img:"eco"},
-  {k:"cit",cat:"Citadine hybride",mod:"Toyota Yaris hybride",sp:"5 places · automatique · 14 voitures",s:54.90,w:69.90,img:"cit"},
-  {k:"suv",cat:"SUV hybride",mod:"Peugeot 2008 hybride",sp:"5 places · grand coffre · 10 voitures",s:69.90,w:84.90,img:"suv"},
-  {k:"pre",cat:"Premium",mod:"Mercedes Classe A, Audi A3, BMW Série 1",sp:"Allemandes · automatique · 14 voitures",s:109,w:129,img:"pre"}
+  {k:"eco",short:"Éco · Dacia Sandero",cat:"Éco",mod:"Dacia Sandero",sp:"5 places · Crit'Air 1 · 12 voitures",s:44.90,w:54.90,img:"eco"},
+  {k:"cit",short:"Citadine · Toyota Yaris",cat:"Citadine hybride",mod:"Toyota Yaris hybride",sp:"5 places · automatique · 14 voitures",s:54.90,w:69.90,img:"cit"},
+  {k:"suv",short:"SUV · Peugeot 2008",cat:"SUV hybride",mod:"Peugeot 2008 hybride",sp:"5 places · grand coffre · 10 voitures",s:69.90,w:84.90,img:"suv"},
+  {k:"pre",short:"Premium · Mercedes, Audi, BMW",cat:"Premium",mod:"Mercedes Classe A, Audi A3, BMW Série 1",sp:"Allemandes · automatique · 14 voitures",s:109,w:129,img:"pre"}
 ];
 const eur=v=>v.toLocaleString("fr-FR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+" €";
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 
 const fleet=document.getElementById("fleet"),bS=document.getElementById("bS"),bW=document.getElementById("bW");
 function drawFleet(we){
-  fleet.innerHTML=cats.map(c=>`<article class="car"><div class="ph"><img src="img/${c.img}.jpg" alt="${c.cat}" loading="lazy"><span>${c.cat}</span></div>
+  fleet.innerHTML=cats.map(c=>`<article class="car"><div class="ph"><img src="img/${c.img}.jpg" alt="${c.cat}"><span>${c.cat}</span></div>
   <div class="in"><span class="mod">${c.mod}</span><span class="sp">${c.sp}</span>
   <div class="pr"><b>${eur(we?c.w:c.s)}</b><small>/ jour ${we?"le week-end":"en semaine"}</small></div>
   <a class="btn" href="#reserver" data-k="${c.k}">Choisir</a></div></article>`).join("");
@@ -314,6 +360,12 @@ function drawFleet(we){
 function setP(we){bS.setAttribute("aria-pressed",!we);bW.setAttribute("aria-pressed",we);drawFleet(we)}
 bS.onclick=()=>setP(false);bW.onclick=()=>setP(true);
 drawFleet(false);
+const step=d=>{const c=fleet.querySelector(".car");if(c)fleet.scrollBy({left:d*(c.offsetWidth+14),behavior:"smooth"})};
+document.getElementById("fPrev").onclick=()=>step(-1);document.getElementById("fNext").onclick=()=>step(1);
+fleet.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+const mb=document.getElementById("menuBtn"),mn=document.getElementById("mnav");
+mb.onclick=()=>{const o=mn.hidden;mn.hidden=!o;mb.setAttribute("aria-expanded",o);document.getElementById("hdr").classList.toggle("open",o)};
+mn.addEventListener("click",e=>{if(e.target.closest("a")){mn.hidden=true;mb.setAttribute("aria-expanded",false);document.getElementById("hdr").classList.remove("open")}});
 
 document.getElementById("bars").innerHTML=[["Grand loueur, 23 ans",80,"environ 80 €",""],["KARAT Citadine hybride",54.9,"54,90 €","r"],["KARAT Éco",44.9,"44,90 €","r"]]
   .map(([l,v,t,c])=>`<div class="bar"><div class="lab"><span>${l}</span><b>${t}</b></div><div class="track"><div class="fill ${c}" style="width:${v/80*100}%"></div></div></div>`).join("");
@@ -340,7 +392,7 @@ document.getElementById("faqs").innerHTML=[
 ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 
 const sel=document.getElementById("cat"),d1=document.getElementById("d1"),d2=document.getElementById("d2"),liv=document.getElementById("liv"),ok=document.getElementById("ok");
-sel.innerHTML=cats.map(c=>`<option value="${c.k}">${c.cat} · ${c.mod}</option>`).join("");
+sel.innerHTML=cats.map(c=>`<option value="${c.k}">${c.short}</option>`).join("");
 sel.value="cit";
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
@@ -371,7 +423,7 @@ document.getElementById("form").addEventListener("submit",ev=>{
 });
 calc();
 const hdr=document.getElementById("hdr");
-const onS=()=>hdr.classList.toggle("solid",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
+const onS=()=>hdr.classList.toggle("solid",scrollY>40||!mn.hidden);addEventListener("scroll",onS,{passive:true});onS();
 }
 </script>
 
