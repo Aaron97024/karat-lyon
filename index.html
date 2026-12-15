@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="KARAT, location de voitures à Lyon 7e. Louez premium, payez juste.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%230a0a0b' stroke='%23e0263f' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23e0263f' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<title>KARAT · Location de voitures à Lyon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--bg2:#121214;--card:#18181b;--line:#2a2a2f;--ink:#f5f2ef;--mut:#a8a3a0;--red:#e0263f;--red2:#ff5468}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(32px,4.2vw,50px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,112px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:60ch;margin-top:14px;font-size:17px}
+.kick{color:var(--red2);font-weight:600;font-size:14px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:15px;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(10,10,11,.9);backdrop-filter:blur(12px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Playfair Display",serif;font-size:25px;font-weight:700;letter-spacing:1px}
+.logo span{width:38px;height:38px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:19px}
+nav{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+nav a{text-decoration:none;color:rgba(255,255,255,.75)}nav a:hover{color:#fff}
+@media(max-width:860px){nav{display:none}header .btn{margin-left:auto}}
+
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;background:#000}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 42%,rgba(0,0,0,.05) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:140px;padding-bottom:40px}
+.hero h1{font-size:clamp(46px,7.4vw,96px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--red2)}
+.hero .lead{color:rgba(255,255,255,.82);font-size:18px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.3) 100%)}.hero>img{object-position:48% 50%}}
+
+.book{position:relative;z-index:2;margin-top:-1px}
+.bookbar{max-width:1240px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:end;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.bookbar label{display:grid;gap:6px;font-size:13px;color:var(--mut);font-weight:500}
+input,select{font:16px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;min-height:50px;padding:0 14px;width:100%}
+.res{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 16px;min-height:50px}
+.res b{font-size:22px;font-family:"Playfair Display",serif;display:block;line-height:1.1}
+.res small{display:block;color:var(--mut);font-size:12px}
+.bookfoot{max-width:1240px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mut);align-items:center}
+.bookfoot label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.bookfoot input{width:20px;min-height:20px;accent-color:var(--red)}
+.ok{max-width:1240px;margin:12px auto 0;background:rgba(224,38,63,.12);border:1px solid rgba(224,38,63,.5);border-radius:12px;padding:12px 16px;font-size:14px}
+@media(max-width:960px){.bookbar{grid-template-columns:repeat(2,minmax(0,1fr))}.bookbar .c{grid-column:1/-1}.res{grid-column:1/-1}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(48px,6vw,80px)}
+.stats div{padding:26px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-family:"Playfair Display",serif;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--ink)}
+.stats b i{font-style:normal;color:var(--red2)}
+.stats span{display:block;color:var(--mut);font-size:14px;margin-top:8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{font:600 14px Montserrat,sans-serif;color:var(--mut);background:none;border:0;border-radius:999px;min-height:42px;padding:0 18px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:1060px){.fleet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fleet{grid-template-columns:minmax(0,1fr)}}
+.car{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.car:hover{transform:translateY(-4px);border-color:#4a1d25}
+.car .ph{aspect-ratio:3/2;overflow:hidden;position:relative}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.car:hover .ph img{transform:scale(1.05)}
+.car .ph span{position:absolute;left:12px;top:12px;background:rgba(10,10,11,.8);backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
+.car .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.car .mod{font-weight:600;font-size:16px}
+.car .sp{font-size:13px;color:var(--mut)}
+.car .pr{display:flex;align-items:baseline;gap:6px;margin-top:auto;padding-top:16px}
+.car .pr b{font-family:"Playfair Display",serif;font-size:32px;line-height:1}
+.car .pr small{color:var(--mut);font-size:13px}
+.car .btn{margin-top:14px;min-height:44px;width:100%}
+.fine{font-size:13px;color:var(--mut);margin-top:16px}
+
+.alt{background:var(--bg2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.photo{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .badge{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(10,10,11,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.photo .badge b{font-family:"Playfair Display",serif;font-size:28px;color:var(--red2)}
+.bars{display:grid;gap:18px;margin-top:30px}
+.bar .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:7px}
+.bar .lab b{font-size:18px}
+.track{height:14px;background:#26262b;border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:#5e5e66}
+.fill.r{background:linear-gradient(90deg,#b81a31,var(--red2))}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:36px}
+.inc div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.inc svg{flex:none;width:24px;height:24px;color:var(--red2);margin-top:2px}
+.inc b{display:block;font-size:15px}
+.inc span{display:block;color:var(--mut);font-size:14px}
+
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+.app .photo{aspect-ratio:9/11;max-height:620px}
+.steps{display:grid;gap:14px;margin-top:30px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.step i{width:52px;height:52px;border-radius:14px;background:rgba(224,38,63,.14);color:var(--red2);display:grid;place-items:center}
+.step i svg{width:24px;height:24px}
+.step b{display:block;font-size:16px}
+.step span{color:var(--mut);font-size:15px}
+
+.fid{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(115deg,#5a0b18 0%,#26070d 55%,#120608 100%);padding:clamp(28px,5vw,60px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.fid::after{content:"K";position:absolute;right:-20px;bottom:-90px;font:700 340px/1 "Playfair Display",serif;color:rgba(255,255,255,.04);pointer-events:none}
+.fid .big{font-family:"Playfair Display",serif;font-size:clamp(44px,6vw,72px);line-height:1;color:#fff;position:relative;z-index:1}
+.fid .big small{display:block;font:500 15px Montserrat,sans-serif;color:rgba(255,255,255,.7);margin-top:8px}
+
+.acc{display:grid;gap:12px;margin-top:26px}
+.acc div{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.tag{flex:none;min-width:50px;height:34px;padding:0 10px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.hours div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours div:last-child{border:0}
+
+.faq{max-width:880px;margin:36px auto 0;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--red2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding-bottom:18px;font-size:15px}
+
+.final{text-align:center}
+.final h2{font-size:clamp(36px,5vw,62px)}
+.final .lead{margin-inline:auto}
+.final .cta{justify-content:center}
+
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:48px 28px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
+.fcols b{display:block;color:var(--ink);margin-bottom:10px;font-size:14px}
+.fcols a{display:block;text-decoration:none;padding:3px 0}.fcols a:hover{color:var(--ink)}
+.legal{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:13px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<header class="gut" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top"><span>K</span>KARAT</a>
+    <nav><a href="#flotte">Flotte</a><a href="#prix">Prix</a><a href="#appli">Appli</a><a href="#agence">Agence</a><a href="#faq">FAQ</a></nav>
+    <a class="btn" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<section class="hero gut" id="top">
+  <img src="img/hero.jpg" alt="Berline premium blanche dans un garage éclairé de rouge">
+  <div class="wrap">
+    <p class="kick">Location de voitures · Lyon 7e, Jean Macé</p>
+    <h1>Louez premium. <em>Payez juste.</em></h1>
+    <p class="lead">De la Dacia à la Mercedes, tout compris : assurance, 200 km par jour, 2e conducteur. Et aucune surcharge jeune conducteur.</p>
+    <div class="cta"><a class="btn" href="#reserver">Voir les prix</a><a class="btn ghost" href="#flotte">Découvrir la flotte</a></div>
+  </div>
+</section>
+
+<section class="book gut" id="reserver">
+  <form class="bookbar" id="form" autocomplete="off">
+    <label class="c">Voiture<select id="cat"></select></label>
+    <label>Départ<input type="date" id="d1"></label>
+    <label>Retour<input type="date" id="d2"></label>
+    <div class="res"><div><small id="det">—</small><b id="tot">—</b></div><button class="btn" type="submit">Réserver</button></div>
+  </form>
+  <div class="bookfoot"><label><input type="checkbox" id="liv"> Livraison à domicile, offerte au lancement</label><span>Prix TTC, tout compris. Annulation gratuite jusqu'à 24 h avant.</span></div>
+  <div class="ok" id="ok" hidden></div>
+  <div class="wrap stats">
+    <div><b>50</b><span>voitures récentes et hybrides</span></div>
+    <div><b>0 <i>€</i></b><span>de surcharge jeune conducteur</span></div>
+    <div><b>300 <i>€</i></b><span>de franchise seulement</span></div>
+    <div><b>24<i>h</i>/24</b><span>clés digitales sur l'appli</span></div>
+  </div>
+</section>
+
+<section class="band gut" id="flotte">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick">La flotte</p><h2>De l'essentiel au premium</h2></div>
+      <div class="seg" role="group" aria-label="Période"><button type="button" id="bS" aria-pressed="true">En semaine</button><button type="button" id="bW" aria-pressed="false">Le week-end</button></div>
+    </div>
+    <div class="fleet" id="fleet"></div>
+    <p class="fine">Photos non contractuelles. Prix par jour, TTC, tout compris.</p>
+  </div>
+</section>
+
+<section class="band gut alt" id="prix">
+  <div class="wrap split">
+    <div>
+      <p class="kick">Le prix juste</p>
+      <h2>À 23 ans, vous payez le même prix que tout le monde.</h2>
+      <p class="lead">Chez un grand loueur, un jeune conducteur paie le tarif de base plus une surcharge. Chez KARAT, elle n'existe pas.</p>
+      <div class="bars" id="bars"></div>
+      <p class="fine">Une journée en semaine, conducteur de 23 ans. Grand loueur : environ 40 € de location plus environ 40 € de surcharge jeune, d'après les tarifs relevés en ligne.</p>
+    </div>
+    <div class="photo"><img src="img/drive.jpg" alt="Conducteur au volant de nuit en ville" loading="lazy">
+      <div class="badge"><span>Citadine hybride, en semaine</span><b>54,90 €</b></div></div>
+  </div>
+  <div class="wrap inc" id="inc"></div>
+</section>
+
+<section class="band gut" id="appli">
+  <div class="wrap app">
+    <div class="photo"><img src="img/phone.jpg" alt="Smartphone" loading="lazy"></div>
+    <div>
+      <p class="kick">L'appli KARAT</p>
+      <h2>Tout se passe sur votre téléphone</h2>
+      <p class="lead">Pas de file au comptoir, pas de papier. De la réservation au retour des clés.</p>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="gut" style="padding-bottom:clamp(56px,8vw,112px)">
+  <div class="wrap fid">
+    <div style="position:relative;z-index:1">
+      <p class="kick" style="color:#ff8a98">Programme fidélité</p>
+      <h2>Vous revenez, on vous remercie.</h2>
+      <p class="lead" style="color:rgba(255,255,255,.75)">À votre 5e location, une journée vous est offerte. Automatiquement, sans carte à présenter.</p>
+    </div>
+    <div class="big">1 jour offert<small>à la 5e location</small></div>
+  </div>
+</section>
+
+<section class="band gut alt" id="agence">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="kick">Nous trouver</p>
+      <h2>L'agence Jean Macé</h2>
+      <p class="lead">Avenue Jean Jaurès, Lyon 7e. Au cœur du quartier étudiant, à deux pas des universités Lyon 2 et Lyon 3.</p>
+      <div class="acc">
+        <div><span class="tag" style="background:#1f7ac2">B</span>Métro B, station Jean Macé</div>
+        <div><span class="tag" style="background:#7a3fa0">T2</span>Tram T2, arrêt Jean Macé</div>
+        <div><span class="tag" style="background:#e0263f">TER</span>Gare de Lyon Jean Macé</div>
+      </div>
+    </div>
+    <div class="hours">
+      <h3 style="margin-bottom:12px">Horaires</h3>
+      <div><span>Lundi au vendredi</span><b>8h – 19h</b></div>
+      <div><span>Samedi</span><b>9h – 18h</b></div>
+      <div><span>Dimanche</span><b>Retours par clé digitale</b></div>
+      <div><span>Appli et assistance</span><b>24h/24</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gut" id="faq">
+  <div class="wrap center">
+    <p class="kick">Questions fréquentes</p>
+    <h2>Tout ce qu'il faut savoir</h2>
+  </div>
+  <div class="faq" id="faqs"></div>
+</section>
+
+<section class="band gut alt final">
+  <div class="wrap">
+    <h2>Prêt à prendre la route ?</h2>
+    <p class="lead">Réservez en 2 minutes. Le prix affiché est le prix final.</p>
+    <div class="cta"><a class="btn" href="#reserver">Réserver une voiture</a></div>
+  </div>
+</section>
+
+<footer class="gut">
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#top" style="margin-bottom:12px"><span>K</span>KARAT</a><p>Louez premium. Payez juste.<br>Avenue Jean Jaurès, Lyon 7e.</p></div>
+      <div><b>Location</b><a href="#flotte">Flotte</a><a href="#prix">Prix</a><a href="#reserver">Réserver</a></div>
+      <div><b>Services</b><a href="#appli">Appli</a><a href="#reserver">Livraison</a><a href="#faq">FAQ</a></div>
+      <div><b>Agence</b><a href="#agence">Jean Macé</a><a href="#agence">Horaires</a></div>
+    </div>
+    <p class="legal">Maquette réalisée pour un projet BTS MCO. KARAT est une entreprise fictive : horaires, réservations et conditions sont illustratifs. Photos Unsplash.</p>
+  </div>
+</footer>
+
+<script>
+{
+const cats=[
+  {k:"eco",cat:"Éco",mod:"Dacia Sandero",sp:"5 places · Crit'Air 1 · 12 voitures",s:44.90,w:54.90,img:"eco"},
+  {k:"cit",cat:"Citadine hybride",mod:"Toyota Yaris hybride",sp:"5 places · automatique · 14 voitures",s:54.90,w:69.90,img:"cit"},
+  {k:"suv",cat:"SUV hybride",mod:"Peugeot 2008 hybride",sp:"5 places · grand coffre · 10 voitures",s:69.90,w:84.90,img:"suv"},
+  {k:"pre",cat:"Premium",mod:"Mercedes Classe A, Audi A3, BMW Série 1",sp:"Allemandes · automatique · 14 voitures",s:109,w:129,img:"pre"}
+];
+const eur=v=>v.toLocaleString("fr-FR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+" €";
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+const fleet=document.getElementById("fleet"),bS=document.getElementById("bS"),bW=document.getElementById("bW");
+function drawFleet(we){
+  fleet.innerHTML=cats.map(c=>`<article class="car"><div class="ph"><img src="img/${c.img}.jpg" alt="${c.cat}" loading="lazy"><span>${c.cat}</span></div>
+  <div class="in"><span class="mod">${c.mod}</span><span class="sp">${c.sp}</span>
+  <div class="pr"><b>${eur(we?c.w:c.s)}</b><small>/ jour ${we?"le week-end":"en semaine"}</small></div>
+  <a class="btn" href="#reserver" data-k="${c.k}">Choisir</a></div></article>`).join("");
+}
+function setP(we){bS.setAttribute("aria-pressed",!we);bW.setAttribute("aria-pressed",we);drawFleet(we)}
+bS.onclick=()=>setP(false);bW.onclick=()=>setP(true);
+drawFleet(false);
+
+document.getElementById("bars").innerHTML=[["Grand loueur, 23 ans",80,"environ 80 €",""],["KARAT Citadine hybride",54.9,"54,90 €","r"],["KARAT Éco",44.9,"44,90 €","r"]]
+  .map(([l,v,t,c])=>`<div class="bar"><div class="lab"><span>${l}</span><b>${t}</b></div><div class="track"><div class="fill ${c}" style="width:${v/80*100}%"></div></div></div>`).join("");
+
+document.getElementById("inc").innerHTML=[
+  ['<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',"Assurance incluse","Franchise réduite à 300 €"],
+  ['<path d="M3 12h4l3-8 4 16 3-8h4"/>',"200 km par jour","Inclus dans le prix"],
+  ['<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c0-2.5 1-4.5 4-4.5"/>',"2e conducteur offert","Partagez la route"],
+  ['<path d="M5 12l5 5L20 7"/>',"Aucun frais caché","Le prix affiché est le prix final"]
+].map(([p,b,s])=>`<div>${sv(p)}<p><b>${b}</b><span>${s}</span></p></div>`).join("");
+
+document.getElementById("steps").innerHTML=[
+  ['<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/>',"Réservez en 2 minutes","Choisissez la voiture et les dates, payez en ligne."],
+  ['<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',"Faites l'état des lieux","Quelques photos guidées, horodatées. Plus de litige au retour."],
+  ['<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',"Ouvrez avec votre téléphone","Clé digitale 24h/24, à l'agence ou livrée chez vous."]
+].map(([p,b,s])=>`<div class="step"><i>${sv(p)}</i><p><b>${b}</b><span>${s}</span></p></div>`).join("");
+
+document.getElementById("faqs").innerHTML=[
+  ["Quel âge faut-il avoir pour louer ?","Il faut avoir le permis B. Les jeunes conducteurs paient exactement le même prix que les autres : pas de surcharge chez KARAT."],
+  ["Qu'est-ce qui est compris dans le prix ?","L'assurance avec une franchise réduite à 300 €, 200 km par jour, le 2e conducteur et l'assistance. Le prix affiché est le prix final."],
+  ["Pourquoi le week-end est-il plus cher ?","Nous adaptons nos prix à la demande : le week-end, tout le monde veut une voiture. En semaine, les prix baissent pour que nos voitures roulent."],
+  ["Comment fonctionne la livraison ?","Nous apportons la voiture chez vous ou sur votre campus, puis nous la récupérons. Elle est offerte pendant le lancement."],
+  ["Comment marche le programme fidélité ?","À votre 5e location, une journée vous est offerte automatiquement sur votre compte."]
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+const sel=document.getElementById("cat"),d1=document.getElementById("d1"),d2=document.getElementById("d2"),liv=document.getElementById("liv"),ok=document.getElementById("ok");
+sel.innerHTML=cats.map(c=>`<option value="${c.k}">${c.cat} · ${c.mod}</option>`).join("");
+sel.value="cit";
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const now=new Date();
+let fri=new Date(now.getFullYear(),now.getMonth(),now.getDate()+((5-now.getDay()+7)%7||7));
+d1.value=iso(fri);d2.value=iso(new Date(fri.getFullYear(),fri.getMonth(),fri.getDate()+3));d1.min=iso(now);
+function calc(){
+  ok.hidden=true;
+  const c=cats.find(x=>x.k===sel.value);
+  if(!d1.value||!d2.value)return null;
+  let s=parse(d1.value),e=parse(d2.value);
+  if(e<=s){e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+1);d2.value=iso(e)}
+  d2.min=iso(new Date(s.getFullYear(),s.getMonth(),s.getDate()+1));
+  let ws=0,we=0;
+  for(let d=new Date(s);d<e;d.setDate(d.getDate()+1)){const g=d.getDay();(g===0||g===6)?we++:ws++}
+  const tot=Math.round((ws*c.s+we*c.w)*100)/100;
+  const p=[];if(ws)p.push(`${ws} j semaine × ${eur(c.s)}`);if(we)p.push(`${we} j week-end × ${eur(c.w)}`);
+  document.getElementById("det").textContent=p.join(" + ");
+  document.getElementById("tot").textContent=eur(tot);
+  return {c,n:ws+we,tot};
+}
+[sel,d1,d2,liv].forEach(el=>el.addEventListener("change",calc));
+fleet.addEventListener("click",e=>{const a=e.target.closest("[data-k]");if(a){sel.value=a.dataset.k;calc()}});
+document.getElementById("form").addEventListener("submit",ev=>{
+  ev.preventDefault();const r=calc();if(!r)return;
+  ok.textContent=`Démo : réservation simulée, ${r.c.mod}, ${r.n} jour(s), ${eur(r.tot)}${liv.checked?", livraison offerte":""}. Rien n'a été envoyé, ce site est une maquette.`;
+  ok.hidden=false;
+});
+calc();
+const hdr=document.getElementById("hdr");
+const onS=()=>hdr.classList.toggle("solid",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
+}
+</script>
+
+</body>
+</html>
